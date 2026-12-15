@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <filter id="tileShadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="2.5" flood-color="#091D13" flood-opacity="0.34"/>
+    </filter>
+    <filter id="objShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+    <linearGradient id="tileSide" x1="18" y1="90" x2="110" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F3A26"/>
+      <stop offset="55%" stop-color="#0B2B1C"/>
+      <stop offset="100%" stop-color="#082115"/>
+    </linearGradient>
+    <linearGradient id="tileFace" x1="14" y1="6" x2="114" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D9363"/>
+      <stop offset="48%" stop-color="#1F6F4A"/>
+      <stop offset="100%" stop-color="#12442D"/>
+    </linearGradient>
+    <linearGradient id="tileRim" x1="20" y1="5" x2="96" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C6F7DE" stop-opacity="0.62"/>
+      <stop offset="45%" stop-color="#8CE2B7" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0D2F1F" stop-opacity="0.24"/>
+    </linearGradient>
+    <radialGradient id="tileGlow" cx="64" cy="60" r="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C9803A" stop-opacity="0.2"/>
+      <stop offset="68%" stop-color="#1F6F4A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ingotSkirt" x1="32" y1="80" x2="96" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9A5920"/>
+      <stop offset="100%" stop-color="#5D2F0A"/>
+    </linearGradient>
+    <linearGradient id="ingotBody" x1="34" y1="22" x2="94" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2BF88"/>
+      <stop offset="48%" stop-color="#D28842"/>
+      <stop offset="100%" stop-color="#A66020"/>
+    </linearGradient>
+    <linearGradient id="ingotInset" x1="40" y1="30" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7AC70"/>
+      <stop offset="100%" stop-color="#BA702B"/>
+    </linearGradient>
+    <linearGradient id="ingotFold" x1="70" y1="22" x2="94" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2E0"/>
+      <stop offset="65%" stop-color="#F3C38F"/>
+      <stop offset="100%" stop-color="#CE853F"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#tileShadow)">
+    <rect x="6" y="10" width="116" height="112" rx="28" fill="url(#tileSide)"/>
+    <rect x="6" y="4" width="116" height="112" rx="28" fill="url(#tileFace)"/>
+  </g>
+  <rect x="6" y="4" width="116" height="112" rx="28" fill="url(#tileGlow)"/>
+  <rect x="7" y="5" width="114" height="110" rx="27" stroke="url(#tileRim)" stroke-width="2"/>
+
+  <!-- Soft cast shadow under the 3D Doc Ingot -->
+  <path d="M 35 38 C 35 31 40 26 47 26 L 73 26 L 94 47 L 94 87 C 94 94 89 99 82 99 L 47 99 C 40 99 35 94 35 87 Z"
+        fill="#05170E" opacity="0.46" filter="url(#objShadow)"/>
+
+  <!-- 3D Extruded copper plate thickness -->
+  <path d="M 34 34 C 34 27 39 22 46 22 L 73 22 L 94 43 L 94 84 C 94 91 89 96 82 96 L 46 96 C 39 96 34 91 34 84 Z"
+        transform="translate(0, 4.5)" fill="url(#ingotSkirt)"/>
+
+  <!-- Main sculpted copper bevelled Doc Ingot -->
+  <path d="M 34 34 C 34 27 39 22 46 22 L 73 22 L 94 43 L 94 84 C 94 91 89 96 82 96 L 46 96 C 39 96 34 91 34 84 Z"
+        fill="url(#ingotBody)"/>
+
+  <!-- Recessed central stamped face -->
+  <path d="M 41 36 C 41 32 44 29 48 29 L 70 29 L 87 46 L 87 82 C 87 86 84 89 80 89 L 48 89 C 44 89 41 86 41 82 Z"
+        fill="url(#ingotInset)" stroke="#7D4313" stroke-opacity="0.28" stroke-width="1"/>
+
+  <!-- Folded corner cast shadow -->
+  <path d="M 73 22 L 73 39 C 73 43 76 46 80 46 L 94 46 Z" fill="#63320B" opacity="0.34" transform="translate(-1.5, 2.5)"/>
+
+  <!-- Folded top-right copper dog-ear flap -->
+  <path d="M 73 22 L 73 36 C 73 40 76 43 80 43 L 94 43 Z" fill="url(#ingotFold)"/>
+  <path d="M 39 28 C 41 25 44 24 47 24 L 71 24" stroke="#FFF2E2" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+</svg>

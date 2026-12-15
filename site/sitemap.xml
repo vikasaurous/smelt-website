@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: Replace placeholder https://smelt.example domain with your live domain before launch -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://smelt.example/</loc>
+  </url>
+  <url>
+    <loc>https://smelt.example/pricing/</loc>
+  </url>
+  <url>
+    <loc>https://smelt.example/support/</loc>
+  </url>
+  <url>
+    <loc>https://smelt.example/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://smelt.example/terms/</loc>
+  </url>
+  <url>
+    <loc>https://smelt.example/refund/</loc>
+  </url>
+</urlset>

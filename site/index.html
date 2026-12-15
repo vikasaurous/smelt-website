@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>smelt. | Honest resume matching and bullet tailoring for Chrome</title>
+  <meta name="description" content="Check how well your resume matches a job post, tailor bullets from real experience, and prepare interview stories in Chrome. Small edits. Better fit.">
+  <!-- TODO: Replace placeholder canonical and OG URLs with your final domain before launch -->
+  <link rel="canonical" href="https://smelt.example/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Smelt — Small edits. Better fit.">
+  <meta property="og:description" content="Compare your resume to a job post in Chrome, review edits line by line, and prepare grounded interview stories.">
+  <meta property="og:url" content="https://smelt.example/">
+  <meta property="og:image" content="https://smelt.example/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Smelt Chrome extension overview showing a 68 percent moderate match ring and highlighted resume bullet edit.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Smelt — Small edits. Better fit.">
+  <meta name="twitter:description" content="Check resume match against a job post, review edits line by line, and prepare grounded interview stories.">
+  <meta name="twitter:image" content="https://smelt.example/assets/img/og-image.png">
+
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/icons/128.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Smelt",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome",
+    "description": "Chrome extension that checks how well your resume matches a job post, suggests honest bullet edits from your saved resume, and helps prepare interview stories."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img class="brand-mark" src="assets/icons/logo.svg" width="28" height="28" alt="">
+        <span class="brand-wordmark">smelt<span class="brand-dot" aria-hidden="true">.</span></span>
+      </a>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="#how-it-works">How it works</a></li>
+          <li><a class="nav-link" href="pricing/">Pricing</a></li>
+          <li><a class="nav-link" href="privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-install-trigger data-scroll-notice aria-expanded="false" aria-controls="install-status">
+          Add to Chrome
+        </button>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <span class="nav-toggle-text">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-heading" class="hero-title">Check resume match. Tailor your bullets honestly.</h1>
+          <span class="hero-rule" aria-hidden="true"></span>
+          <p class="hero-sub">
+            <span class="tagline-lead">Small edits. Better fit.</span>
+            Compare your resume to a job post in Chrome and prepare grounded interview stories.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" id="hero-cta" class="btn btn-primary" data-install-trigger aria-expanded="false" aria-controls="install-status">
+              Add to Chrome
+            </button>
+            <a class="btn btn-secondary" href="#example">See an example</a>
+          </div>
+
+          <p class="hero-meta">Free to check. Chrome Web Store coming soon. Review every line before sending.</p>
+
+          <div id="install-status" class="install-notice" role="status" hidden>
+            <p><strong>Chrome Web Store listing coming soon.</strong> The store link is not live yet. Inspect how edits, pricing, and data flow work below.</p>
+            <div class="install-notice-links">
+              <a href="#how-it-works">How it works</a>
+              <a href="pricing/">View pricing</a>
+              <a href="privacy/">Privacy policy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-workbench">
+          <aside id="hero-panel" class="panel-frame" data-tone="amber" aria-label="Interactive Smelt extension side panel preview using fictional examples">
+            <div class="panel-topbar">
+              <span class="panel-topbar-brand">
+                <img src="assets/icons/logo.svg" width="20" height="20" alt="">
+                <span class="brand-wordmark brand-wordmark-panel">smelt<span class="brand-dot" aria-hidden="true">.</span></span>
+              </span>
+              <span class="panel-sample-label">Fictional example</span>
+            </div>
+
+            <div class="panel-roles" role="group" aria-label="Sample job postings">
+              <button type="button" class="role-btn" data-role-key="ops" aria-pressed="true">Ops Analyst</button>
+              <button type="button" class="role-btn" data-role-key="support" aria-pressed="false">Support Lead</button>
+              <button type="button" class="role-btn" data-role-key="planner" aria-pressed="false">Supply Planner</button>
+            </div>
+
+            <div class="panel-section">
+              <div class="panel-match-row">
+                <svg class="score-ring" data-score-ring viewBox="0 0 72 72" role="img" aria-label="Estimated match score 68 percent">
+                  <circle class="score-ring-track" cx="36" cy="36" r="30" fill="none" stroke-width="6"></circle>
+                  <circle class="score-ring-fill" data-score-arc cx="36" cy="36" r="30" fill="none" stroke-width="6" stroke-dasharray="188.5" stroke-dashoffset="60.3" stroke-linecap="round" transform="rotate(-90 36 36)"></circle>
+                  <text class="score-ring-value tabular-nums" data-score-value x="36" y="41" text-anchor="middle">68%</text>
+                </svg>
+                <div>
+                  <div class="panel-role" data-panel-role>Operations Analyst</div>
+                  <div class="panel-company" data-panel-company>Northwind Logistics</div>
+                  <div class="panel-score-line">
+                    <span class="score-tag" data-score-tag>Moderate match</span>
+                    <span class="muted-note">Match estimate</span>
+                  </div>
+                </div>
+              </div>
+              <p class="panel-gaps" data-panel-gaps><strong>Likely gaps:</strong> Vendor SLA cadence · Weekly KPI summary</p>
+            </div>
+
+            <div class="panel-section">
+              <div class="bullet-header">
+                <span class="panel-label">Before and after bullet</span>
+                <div class="toggle-group" role="group" aria-label="Compare edited and original wording">
+                  <button type="button" class="toggle-btn" data-panel-mode="edited" aria-pressed="true">Edited</button>
+                  <button type="button" class="toggle-btn" data-panel-mode="original" aria-pressed="false">Original</button>
+                </div>
+              </div>
+
+              <div class="diff-stack">
+                <div class="diff-line" data-bullet-original>
+                  <span class="diff-tag">Before (original bullet)</span>
+                  <p data-original-text>Managed weekly reports tracking service levels for 12 warehouse vendors and flagged delayed shipments.</p>
+                </div>
+                <div class="diff-line is-active" data-bullet-edited>
+                  <span class="diff-tag" data-edited-tag>After (awaiting your review)</span>
+                  <p data-edited-text><mark class="changed-word">Tracked weekly vendor SLA performance</mark> for 12 warehouse vendors and flagged delayed shipments.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-foot" data-panel-foot>
+              <span class="panel-foot-status">
+                <svg class="icon-sm icon-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M9 12.5l2 2 4-4"></path>
+                </svg>
+                <span data-panel-status>Review every word before sending.</span>
+              </span>
+              <button type="button" class="panel-approve-btn" data-panel-approve aria-pressed="false">Approve line</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="band band-paper" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="how-heading" class="section-title">How it works</h2>
+          <p class="section-lead">Check fit beside the posting, review suggested phrasing, and prepare real interview stories.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-item">
+            <div class="step-heading">
+              <span class="step-numeral" aria-hidden="true">01</span>
+              <h3 class="step-title">Check your match (free)</h3>
+            </div>
+            <p class="step-copy">Open the side panel on a job post to see a match estimate and likely gaps.</p>
+          </li>
+          <li class="step-item">
+            <div class="step-heading">
+              <span class="step-numeral" aria-hidden="true">02</span>
+              <h3 class="step-title">Tailor honestly</h3>
+            </div>
+            <p class="step-copy">Review bullet edits from your saved resume, with every changed word marked in yellow.</p>
+          </li>
+          <li class="step-item">
+            <div class="step-heading">
+              <span class="step-numeral" aria-hidden="true">03</span>
+              <h3 class="step-title">Get interview-ready</h3>
+            </div>
+            <p class="step-copy">Turn approved lines into interview story prompts and follow-up drafts.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="honest-by-design" class="band band-surface" aria-labelledby="honest-heading">
+      <div class="container split-band">
+        <div>
+          <h2 id="honest-heading" class="section-title">Honest by design</h2>
+          <p class="section-lead">Smelt gives match estimates from your own history. It cannot beat ATS filters or guarantee interviews.</p>
+        </div>
+
+        <ul class="honest-list">
+          <li class="honest-item">
+            <h3 class="honest-item-title">
+              <svg class="icon-sm icon-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+              </svg>
+              <span>No invented experience</span>
+            </h3>
+            <p class="honest-item-copy">Suggestions use only your saved resume. Unmatched job skills appear as likely gaps.</p>
+          </li>
+          <li class="honest-item">
+            <h3 class="honest-item-title">
+              <svg class="icon-sm icon-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+              </svg>
+              <span>You review every line</span>
+            </h3>
+            <p class="honest-item-copy">Changed words appear in yellow. Check every line before sending your resume.</p>
+          </li>
+          <li class="honest-item">
+            <h3 class="honest-item-title">
+              <svg class="icon-sm icon-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+              </svg>
+              <span>Unreviewed bullets stay yours</span>
+            </h3>
+            <p class="honest-item-copy">Unreviewed bullets keep your original wording verbatim.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="example" class="band band-paper" aria-labelledby="example-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="example-heading" class="section-title">Before and after example</h2>
+          <p class="section-lead">A fictional Operations Analyst post and sample bullet showing how edits stay true to your facts.</p>
+        </div>
+
+        <div class="specimen-head">
+          <span class="specimen-req">Requirement: &ldquo;Track weekly vendor SLAs and escalate delivery exceptions.&rdquo;</span>
+          <span class="specimen-tag">Fictional resume example</span>
+        </div>
+
+        <div class="specimen-grid">
+          <div class="specimen-col">
+            <p class="specimen-label">Before (original bullet)</p>
+            <p class="specimen-quote">&ldquo;Managed weekly reports tracking service levels for 12 warehouse vendors and flagged delayed shipments.&rdquo;</p>
+            <p class="specimen-note">Accurate, though vague on scope and posting terms.</p>
+          </div>
+          <div class="specimen-col">
+            <p class="specimen-label">After (highlighted edit)</p>
+            <p class="specimen-quote">&ldquo;<mark class="changed-word">Tracked weekly vendor SLA performance</mark> for 12 warehouse vendors and flagged delayed shipments.&rdquo;</p>
+            <p class="specimen-note">Uses the posting's wording for facts the original bullet already states.</p>
+          </div>
+        </div>
+
+        <div class="specimen-story">
+          <p class="specimen-label">Paired interview story prompt</p>
+          <p>&ldquo;Walk through a time one of those 12 vendors fell short on service levels: what you flagged and what changed the following week.&rdquo;</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="free-vs-paid" class="band band-surface" aria-labelledby="compare-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="compare-heading" class="section-title">Free and paid</h2>
+          <p class="section-lead">Daily match checks are free without an account. Buy a one-time credit pack for edits and story prep.</p>
+        </div>
+
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Free</th>
+              <th scope="col">Credit pack (one-time)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Anonymous match checks and gaps</th>
+              <td data-col="Free">Daily allowance <span class="muted-note">(count pending)</span></td>
+              <td data-col="Credit pack (one-time)">Included when signed in</td>
+            </tr>
+            <tr>
+              <th scope="row">Starter credits on sign-up</th>
+              <td data-col="Free">Included on Google sign-up <span class="muted-note">(count pending)</span></td>
+              <td data-col="Credit pack (one-time)">Top up anytime with a pack</td>
+            </tr>
+            <tr>
+              <th scope="row">Saved resume and job statuses</th>
+              <td data-col="Free">Saved in your browser</td>
+              <td data-col="Credit pack (one-time)">Saved in your browser</td>
+            </tr>
+            <tr>
+              <th scope="row">Line-by-line bullet edits</th>
+              <td data-col="Free">Uses starter credits</td>
+              <td data-col="Credit pack (one-time)">Uses pack credits</td>
+            </tr>
+            <tr>
+              <th scope="row">Interview stories and follow-ups</th>
+              <td data-col="Free">Uses starter credits</td>
+              <td data-col="Credit pack (one-time)">Uses pack credits</td>
+            </tr>
+            <tr>
+              <th scope="row">Subscriptions and renewals</th>
+              <td data-col="Free">None required</td>
+              <td data-col="Credit pack (one-time)">One-time pack; see Refund Policy</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="table-foot">
+          <span>Final daily limits, pack size, and USD / INR prices will be confirmed before launch.</span>
+          <a href="pricing/">View pricing details</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="walkthrough" class="band band-inset" aria-labelledby="walkthrough-heading">
+      <div class="container walkthrough-grid">
+        <div>
+          <h2 id="walkthrough-heading" class="section-title">Walkthrough video</h2>
+          <p class="section-lead">Watch the match estimate, line review, and story prompts on a sample posting.</p>
+          <p class="walkthrough-caption walkthrough-note">Video placeholder using a synthetic resume. Captioned recording replaces this slot.</p>
+        </div>
+
+        <figure class="walkthrough-slot" aria-label="Launch demo video placeholder slot">
+          <span class="play-emblem" aria-hidden="true">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+              <polygon points="8,5 19,12 8,19"></polygon>
+            </svg>
+          </span>
+          <figcaption class="walkthrough-caption">16:9 launch walkthrough slot</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="privacy" class="band band-paper" aria-labelledby="privacy-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="privacy-heading" class="section-title">Where your resume and data go</h2>
+          <p class="section-lead">Your resume is saved in your browser. This site sets no cookies and runs no trackers.</p>
+        </div>
+
+        <div class="privacy-ledger">
+          <div class="privacy-row">
+            <h3>In your browser</h3>
+            <p>Resume text, saved jobs, statuses, and extension settings stay in local Chrome storage.</p>
+            <span class="privacy-retention">Until you clear it</span>
+          </div>
+          <div class="privacy-row">
+            <h3>During a check or edit</h3>
+            <p>Resume lines and job text go to our Cloudflare API and Groq to run a check, and are not stored or logged.</p>
+            <span class="privacy-retention">Not stored or logged</span>
+          </div>
+          <div class="privacy-row">
+            <h3>If you sign in</h3>
+            <p>Google sign-in shares email and name. Supabase stores account ID, email, balance, and Dodo Payments records.</p>
+            <span class="privacy-retention">Deletable via Support</span>
+          </div>
+        </div>
+
+        <p class="privacy-link">
+          <a href="privacy/">Read the full Privacy Policy</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="faq" class="band band-surface" aria-labelledby="faq-heading">
+      <div class="container split-band">
+        <div class="faq-sticky">
+          <h2 id="faq-heading" class="section-title">Questions and answers</h2>
+          <p class="section-lead">Answers on cost, data handling, and product limits.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Is it free?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </summary>
+            <p class="faq-answer">Daily match checks are free without a card, and sign-up includes starter credits. Optional one-time credit packs cover bullet edits, interview stories, and follow-up drafts.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>How is my resume used?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </summary>
+            <p class="faq-answer">Your saved resume is compared against the open job post to estimate gaps, suggest grounded edits, and draft interview stories.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Do you store my resume?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </summary>
+            <p class="faq-answer">Your resume is saved in your browser. When you run a check, lines and job text go to our server and Groq for processing and are not stored.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Does Smelt invent experience?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </summary>
+            <p class="faq-answer">No. Edits draw from your saved resume, highlight changed words, and leave unreviewed lines untouched. Check every line before sending.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Do I need an account?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </summary>
+            <p class="faq-answer">Not for daily match checks. Sign in with Google to claim starter credits, buy a pack, or sync your balance.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>What is a credit?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </summary>
+            <p class="faq-answer">Credits pay for bullet tailoring, interview story notes, and follow-up drafts. Credit quantities per action will appear on Pricing.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>What if I run out?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </summary>
+            <p class="faq-answer">Your saved resume stays accessible and daily match checks continue. Packs never auto-renew, so you buy more only when needed.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Can I get a refund?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </summary>
+            <p class="faq-answer">Unused credits qualify for refunds within our policy window, and failed runs restore credits automatically. See our <a href="refund/">Refund Policy</a>.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Which sites does it work on?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </summary>
+            <p class="faq-answer">Smelt runs in Chrome&rsquo;s side panel beside open job posts. Confirmed compatible sites will appear on <a href="support/">Support</a> at launch.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>How do I delete my account?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </summary>
+            <p class="faq-answer">Clear local resume data inside the extension anytime. Request account deletion on <a href="support/">Support</a> to remove your ID, email, and credit balance.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Does it guarantee interviews?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </summary>
+            <p class="faq-answer">No. Smelt gives a match estimate from your saved resume. Hiring outcomes depend on role competition and human review no extension controls.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="get-smelt" class="band band-paper" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-row">
+          <div class="cta-copy">
+            <h2 id="cta-heading" class="section-title">Small edits. Better fit.</h2>
+            <p>Check your match free in Chrome and check every word before sending.</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" data-install-trigger aria-expanded="false" aria-controls="cta-install-status">
+              Add to Chrome
+            </button>
+          </div>
+        </div>
+
+        <div id="cta-install-status" class="install-notice" role="status" hidden>
+          <p><strong>Chrome Web Store listing coming soon.</strong> The store link is not live yet. Review pricing, privacy, or support details anytime.</p>
+          <div class="install-notice-links">
+            <a href="pricing/">View pricing</a>
+            <a href="privacy/">Privacy policy</a>
+            <a href="support/">Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a class="brand" href="./">
+            <img class="brand-mark" src="assets/icons/logo.svg" width="24" height="24" alt="">
+            <span class="brand-wordmark">smelt<span class="brand-dot" aria-hidden="true">.</span></span>
+          </a>
+          <p class="footer-note">Chrome extension for resume matching, bullet review, and interview story prep.</p>
+        </div>
+
+        <ul class="footer-nav" aria-label="Footer">
+          <li><a href="pricing/">Pricing</a></li>
+          <li><a href="privacy/">Privacy</a></li>
+          <li><a href="terms/">Terms</a></li>
+          <li><a href="refund/">Refunds</a></li>
+          <li><a href="support/">Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-meta">
+        <!-- TODO: Replace placeholder contact email and seller entity once supplied -->
+        <span>Contact: support@[domain-pending] · Seller details pending confirmation</span>
+        <span>No tracking scripts · No cookies</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

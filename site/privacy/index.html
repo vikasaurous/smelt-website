@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — How Smelt handles resume and account data | Smelt</title>
+  <meta name="description" content="Plain-language Privacy Policy for the Smelt Chrome extension: local Chrome storage, transient Cloudflare and Groq processing, Supabase accounts, Dodo Payments, and your rights.">
+  <!-- TODO: Replace placeholder canonical and OG URLs with your final domain before launch -->
+  <link rel="canonical" href="https://smelt.example/privacy/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy — Smelt">
+  <meta property="og:description" content="How Smelt stores resume text locally in Chrome, processes checks over Cloudflare and Groq without storage, and handles optional Google sign-in.">
+  <meta property="og:url" content="https://smelt.example/privacy/">
+  <meta property="og:image" content="https://smelt.example/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Smelt Chrome extension logo and editorial wordmark.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Policy — Smelt">
+  <meta name="twitter:description" content="How Smelt handles resume data, third-party processors, retention, and account deletion.">
+  <meta name="twitter:image" content="https://smelt.example/assets/img/og-image.png">
+
+  <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
+  <link rel="icon" type="image/png" sizes="128x128" href="../assets/icons/128.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/icons/48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+
+  <link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy — Smelt",
+    "description": "Privacy Policy describing local storage, API transit via Cloudflare and Groq, account storage via Supabase, and payments via Dodo Payments."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img class="brand-mark" src="../assets/icons/logo.svg" width="28" height="28" alt="">
+        <span class="brand-wordmark">smelt<span class="brand-dot" aria-hidden="true">.</span></span>
+      </a>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../#how-it-works">How it works</a></li>
+          <li><a class="nav-link" href="../pricing/">Pricing</a></li>
+          <li><a class="nav-link" href="../privacy/" aria-current="page">Privacy</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-install-trigger data-scroll-notice aria-expanded="false" aria-controls="install-status">
+          Add to Chrome
+        </button>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <span class="nav-toggle-text">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero" aria-labelledby="privacy-doc-heading">
+      <div class="container">
+        <div class="page-hero-inner">
+          <nav class="legal-switcher" aria-label="Legal documents">
+            <a href="../privacy/" aria-current="page">Privacy Policy</a>
+            <a href="../terms/">Terms of Use</a>
+            <a href="../refund/">Refund Policy</a>
+          </nav>
+
+          <h1 id="privacy-doc-heading" class="hero-title">Privacy Policy</h1>
+          <p class="hero-sub">Draft policy for pre-launch legal review describing how Smelt handles resume text, accounts, and payments.</p>
+        </div>
+
+        <!-- TODO: Replace seller name, country, contact email, and launch effective date before going live -->
+        <dl class="support-contact-strip">
+          <div class="meta-pair">
+            <dt>Last updated</dt>
+            <dd>
+              Pending launch date confirmation
+              <span class="meta-subnote">Draft prepared for Chrome Web Store and OAuth review</span>
+            </dd>
+          </div>
+          <div class="meta-pair">
+            <dt>Operator &amp; jurisdiction</dt>
+            <dd>
+              [Seller legal name pending]
+              <span class="meta-subnote">[Country pending confirmation]</span>
+            </dd>
+          </div>
+          <div class="meta-pair">
+            <dt>Privacy contact</dt>
+            <dd>
+              support@[domain-pending]
+              <span class="meta-subnote">Used for data access and deletion requests</span>
+            </dd>
+          </div>
+        </dl>
+
+        <div id="install-status" class="install-notice" role="status" hidden>
+          <p><strong>Chrome Web Store listing coming soon.</strong> The store link is not live yet. You can review this Privacy Policy and the Support documentation anytime before installing.</p>
+          <div class="install-notice-links">
+            <a href="../">Home</a>
+            <a href="../pricing/">Pricing</a>
+            <a href="../support/">Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-surface" aria-label="Privacy policy text">
+      <div class="container legal-shell">
+        <details class="legal-toc-mobile">
+          <summary>
+            <span>On this page</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <ul class="legal-toc-list">
+            <li><a href="#scope">1. Scope and overview</a></li>
+            <li><a href="#browser-storage">2. Data stored in your browser</a></li>
+            <li><a href="#check-processing">3. Checks and tailoring in transit</a></li>
+            <li><a href="#account-data">4. Account and purchase records</a></li>
+            <li><a href="#providers">5. Third-party providers</a></li>
+            <li><a href="#no-ads">6. No ads, tracking, or data sales</a></li>
+            <li><a href="#limited-use">7. Chrome Web Store Limited Use</a></li>
+            <li><a href="#retention">8. Retention, access, and deletion</a></li>
+            <li><a href="#children">9. Minimum age (18+)</a></li>
+            <li><a href="#changes-contact">10. Changes and contact</a></li>
+          </ul>
+        </details>
+
+        <nav class="legal-toc-desktop" aria-label="On this page">
+          <p class="legal-toc-heading">On this page</p>
+          <ul class="legal-toc-list">
+            <li><a href="#scope">1. Scope and overview</a></li>
+            <li><a href="#browser-storage">2. Data stored in your browser</a></li>
+            <li><a href="#check-processing">3. Checks and tailoring in transit</a></li>
+            <li><a href="#account-data">4. Account and purchase records</a></li>
+            <li><a href="#providers">5. Third-party providers</a></li>
+            <li><a href="#no-ads">6. No ads, tracking, or data sales</a></li>
+            <li><a href="#limited-use">7. Chrome Web Store Limited Use</a></li>
+            <li><a href="#retention">8. Retention, access, and deletion</a></li>
+            <li><a href="#children">9. Minimum age (18+)</a></li>
+            <li><a href="#changes-contact">10. Changes and contact</a></li>
+          </ul>
+        </nav>
+
+        <article class="legal-doc">
+          <section id="scope" class="legal-section">
+            <h2>1. Scope and overview</h2>
+            <p>This Privacy Policy explains what data the Smelt Chrome extension and this marketing website handle when you inspect job postings, tailor resume bullets, prepare interview stories, or sign in for credits.</p>
+            <p>Smelt separates local candidate records from remote processing. Your saved resume lives locally inside your Chrome browser, not in an online document library, while match checks and tailoring runs send the needed lines to our server and AI processor at the moment you trigger them.</p>
+          </section>
+
+          <section id="browser-storage" class="legal-section">
+            <h2>2. Data stored in your browser</h2>
+            <p>The following information stays inside local Chrome browser storage on your device so Smelt can compare postings and remember your edits across sessions:</p>
+            <ul>
+              <li><strong>Saved resume text:</strong> The resume bullets and background text you paste or import into the extension side panel.</li>
+              <li><strong>Saved jobs and statuses:</strong> Job titles, company names, posting text snippets, and tracking labels you save inside Chrome.</li>
+              <li><strong>Extension settings:</strong> Local display and panel preferences inside your browser profile.</li>
+            </ul>
+            <p>This local data stays on your device until you clear it inside the extension settings, clear browser extension storage, or remove Smelt from Chrome.</p>
+          </section>
+
+          <section id="check-processing" class="legal-section">
+            <h2>3. Checks and tailoring in transit</h2>
+            <p>We do not claim that your resume never leaves your browser. Whether you are signed out (running anonymous daily match checks) or signed in, clicking a check, bullet edit, story prompt, or follow-up draft sends only the required text across encrypted HTTPS:</p>
+            <ul>
+              <li><strong>What crosses the network:</strong> Relevant resume lines from your saved local copy and the job description text from the open posting tab.</li>
+              <li><strong>Where it goes:</strong> To our API hosted on <strong>Cloudflare</strong>, which forwards processing prompts to our AI provider <strong>Groq</strong> to return your match estimate, highlighted phrasing suggestions, or story notes.</li>
+              <li><strong>Storage and logging rule:</strong> Under Smelt's intended design, resume lines and job posting text sent during a check or tailoring request are processed transiently to return output and are <strong>not stored or logged</strong> after the response completes. <em>(Pending final verification against the extension and server codebase before launch.)</em></li>
+            </ul>
+          </section>
+
+          <section id="account-data" class="legal-section">
+            <h2>4. Account and purchase records</h2>
+            <p>Daily anonymous match checks do not require sign-in. If you choose to sign in with Google (for starter credits, credit packs, or syncing your credit balance), we collect and store:</p>
+            <ul>
+              <li><strong>Google sign-in details:</strong> Your email address and display name provided during Google OAuth authorization.</li>
+              <li><strong>Account records in Supabase:</strong> A generated account identifier, your email address, and your current credit balance and usage ledger.</li>
+              <li><strong>Purchase records from Dodo Payments:</strong> Transaction references, pack quantities, currency (USD or INR), and tax/invoice status needed to grant credits and handle refunds or legal tax compliance. Payment card numbers are processed directly by Dodo Payments and never pass through Smelt's servers.</li>
+            </ul>
+          </section>
+
+          <section id="providers" class="legal-section">
+            <h2>5. Third-party service providers</h2>
+            <p>Smelt relies on four infrastructure and payment providers to operate the extension and website. Each receives only the data required for its role:</p>
+
+            <table class="compare-table provider-table" aria-label="Third-party service providers">
+              <thead>
+                <tr>
+                  <th scope="col">Provider</th>
+                  <th scope="col">Data received</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Cloudflare</th>
+                  <td data-col="Data received">Static page requests; API requests containing resume lines and job text during runs</td>
+                  <td data-col="Purpose">Website hosting, edge security headers, and backend API execution</td>
+                </tr>
+                <tr>
+                  <th scope="row">Groq</th>
+                  <td data-col="Data received">Resume lines and job description text sent from our Cloudflare API during a run</td>
+                  <td data-col="Purpose">Transient AI inference for match estimates, edits, stories, and drafts (no intentional storage)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Supabase</th>
+                  <td data-col="Data received">Account ID, email address, Google sign-in token link, and credit ledger</td>
+                  <td data-col="Purpose">Authentication state, account balance tracking, and purchase reconciliation</td>
+                </tr>
+                <tr>
+                  <th scope="row">Dodo Payments</th>
+                  <td data-col="Data received">Checkout email, billing location/tax fields, and payment details</td>
+                  <td data-col="Purpose">One-time credit pack checkout, receipts, tax collection, and refund execution</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="no-ads" class="legal-section">
+            <h2>6. No advertising, tracking, or data sales</h2>
+            <p>This marketing website runs no tracking scripts, uses no analytics trackers, sets no browser cookies, and loads no third-party advertising networks or embeds. All fonts load from first-party site assets.</p>
+            <p>Smelt does not sell or rent your resume content, job list, or email address to recruiters, marketers, or data brokers, and shows zero third-party ads inside the extension or website.</p>
+            <p>If privacy-preserving first-party analytics is added at a future date, this policy will be updated to describe the exact tool and metrics before enabling it.</p>
+          </section>
+
+          <section id="limited-use" class="legal-section">
+            <h2>7. Chrome Web Store Limited Use</h2>
+            <div class="legal-callout">
+              <p>Smelt's use and transfer to any other app of information received from Chrome extension permissions or Google APIs will adhere to the Chrome Web Store User Data Policy and Google API Services User Data Policy, including the Limited Use requirements. Data is used exclusively to provide the match estimation, bullet tailoring, interview story, and follow-up features described in this policy.</p>
+            </div>
+          </section>
+
+          <section id="retention" class="legal-section">
+            <h2>8. Retention, data requests, and deletion</h2>
+            <p>We keep each type of data no longer than needed for its purpose:</p>
+            <ul>
+              <li><strong>Local browser data:</strong> Retained in Chrome storage until you clear it in extension settings or uninstall Smelt.</li>
+              <li><strong>Transient check payloads:</strong> Not retained after API processing returns your output (subject to final codebase verification).</li>
+              <li><strong>Signed-in account record:</strong> Retained while your account remains active. You may request a copy of your account data or full account deletion anytime by emailing <strong>support@[domain-pending]</strong> from your Google sign-in email with subject &ldquo;Account deletion&rdquo; or &ldquo;Data request&rdquo; (see <a href="../support/#delete-account">Support deletion steps</a>).</li>
+              <li><strong>Completion timeline &amp; billing records:</strong> Account deletion removes your Supabase account ID, email, and unused credit balance within <strong>[timeframe pending confirmation]</strong>. Financial transaction records required by tax or accounting regulations remain stored with Dodo Payments for statutory periods.</li>
+            </ul>
+          </section>
+
+          <section id="children" class="legal-section">
+            <h2>9. Minimum age</h2>
+            <p>Smelt is built for adult job applicants and is not intended for or directed at anyone under 18 years of age. We do not knowingly collect personal information from children under 18. If an underage account is reported to <strong>support@[domain-pending]</strong>, we will delete it promptly.</p>
+          </section>
+
+          <section id="changes-contact" class="legal-section">
+            <h2>10. Changes and contact</h2>
+            <p>When product capabilities, providers, or legal rules change, we will update this page and adjust the Last updated date above. Material changes affecting signed-in accounts will be flagged clearly in the policy notice prior to taking effect.</p>
+            <p>Questions about this Privacy Policy, Chrome Web Store data handling, or your deletion rights may be sent to <strong>support@[domain-pending]</strong> or reviewed alongside our <a href="../terms/">Terms of Use</a> and <a href="../refund/">Refund Policy</a>.</p>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a class="brand" href="../">
+            <img class="brand-mark" src="../assets/icons/logo.svg" width="24" height="24" alt="">
+            <span class="brand-wordmark">smelt<span class="brand-dot" aria-hidden="true">.</span></span>
+          </a>
+          <p class="footer-note">Chrome extension for resume matching, bullet review, and interview story prep.</p>
+        </div>
+
+        <ul class="footer-nav" aria-label="Footer">
+          <li><a href="../pricing/">Pricing</a></li>
+          <li><a href="../privacy/" aria-current="page">Privacy</a></li>
+          <li><a href="../terms/">Terms</a></li>
+          <li><a href="../refund/">Refunds</a></li>
+          <li><a href="../support/">Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-meta">
+        <!-- TODO: Replace placeholder contact email and seller entity once supplied -->
+        <span>Contact: support@[domain-pending] · Seller details pending confirmation</span>
+        <span>No tracking scripts · No cookies</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
