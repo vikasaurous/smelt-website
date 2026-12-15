@@ -1,5 +1,4 @@
-# TODO: Replace sitemap URL with your final production domain before launch
 User-agent: *
 Allow: /
 
-Sitemap: https://smelt.example/sitemap.xml
+Sitemap: https://app.smelt.workers.dev/sitemap.xml

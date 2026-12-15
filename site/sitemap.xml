@@ -1,22 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO: Replace placeholder https://smelt.example domain with your live domain before launch -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://smelt.example/</loc>
+    <loc>https://app.smelt.workers.dev/</loc>
   </url>
   <url>
-    <loc>https://smelt.example/pricing/</loc>
+    <loc>https://app.smelt.workers.dev/pricing/</loc>
   </url>
   <url>
-    <loc>https://smelt.example/support/</loc>
+    <loc>https://app.smelt.workers.dev/support/</loc>
   </url>
   <url>
-    <loc>https://smelt.example/privacy/</loc>
+    <loc>https://app.smelt.workers.dev/privacy/</loc>
   </url>
   <url>
-    <loc>https://smelt.example/terms/</loc>
+    <loc>https://app.smelt.workers.dev/terms/</loc>
   </url>
   <url>
-    <loc>https://smelt.example/refund/</loc>
+    <loc>https://app.smelt.workers.dev/refund/</loc>
   </url>
 </urlset>
