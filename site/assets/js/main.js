@@ -57,10 +57,14 @@
   var floatingPill = null;
   var pillToggle = null;
   var pillDrawer = null;
+  var dismissInstallToast = null;
 
   function setPillDrawerOpen(open) {
     if (!pillToggle || !pillDrawer) {
       return;
+    }
+    if (open && dismissInstallToast) {
+      dismissInstallToast(false);
     }
     pillToggle.setAttribute("aria-expanded", String(open));
     pillDrawer.classList.toggle("is-open", open);
@@ -596,32 +600,190 @@
     }
   }
 
-  // Honest "Coming soon" Chrome Web Store status disclosure on install buttons
+  // Honest "Coming soon" Chrome Web Store status disclosure as a dismissible bottom-right toast
   var installButtons = document.querySelectorAll("[data-install-trigger]");
 
   if (installButtons.length) {
-    installButtons.forEach(function (button) {
-      button.addEventListener("click", function () {
-        var targetId = button.getAttribute("aria-controls") || "install-status";
-        var notice = document.getElementById(targetId);
-        if (!notice) {
-          return;
-        }
-        notice.removeAttribute("hidden");
-        document.querySelectorAll('[data-install-trigger][aria-controls="' + targetId + '"]').forEach(function (btn) {
-          btn.setAttribute("aria-expanded", "true");
-        });
-        if (sections.length) {
-          syncStickyOffsets();
-        }
-        if (button.hasAttribute("data-scroll-notice")) {
-          var rect = notice.getBoundingClientRect();
-          var vh = document.documentElement.clientHeight || window.innerHeight;
-          if (isElementCovered(notice) || rect.top < 24 || rect.bottom > vh - 80) {
-            scrollToTarget(notice, true);
-          }
-        }
+    var installToast = document.createElement("div");
+    installToast.id = "install-toast";
+    installToast.className = "install-toast";
+    installToast.setAttribute("role", "status");
+    installToast.setAttribute("aria-live", "polite");
+    installToast.setAttribute("aria-hidden", "true");
+    installToast.hidden = true;
+
+    var toastHead = document.createElement("div");
+    toastHead.className = "install-toast-head";
+
+    var toastTitleWrap = document.createElement("div");
+    toastTitleWrap.className = "install-toast-title-wrap";
+
+    var toastDot = document.createElement("span");
+    toastDot.className = "install-toast-dot";
+    toastDot.setAttribute("aria-hidden", "true");
+
+    var toastTitle = document.createElement("strong");
+    toastTitle.className = "install-toast-title";
+    toastTitle.textContent = "Chrome Web Store listing coming soon.";
+
+    toastTitleWrap.appendChild(toastDot);
+    toastTitleWrap.appendChild(toastTitle);
+
+    var toastBody = document.createElement("div");
+    toastBody.className = "install-toast-body";
+
+    var toastClose = document.createElement("button");
+    toastClose.type = "button";
+    toastClose.className = "toast-close";
+    toastClose.setAttribute("aria-label", "Dismiss Chrome Web Store notice");
+
+    var closeSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    closeSvg.setAttribute("class", "icon-sm");
+    closeSvg.setAttribute("viewBox", "0 0 24 24");
+    closeSvg.setAttribute("fill", "none");
+    closeSvg.setAttribute("stroke", "currentColor");
+    closeSvg.setAttribute("stroke-width", "1.75");
+    closeSvg.setAttribute("stroke-linecap", "round");
+    closeSvg.setAttribute("aria-hidden", "true");
+    [
+      [6, 6, 18, 18],
+      [18, 6, 6, 18]
+    ].forEach(function (coords) {
+      var ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      ln.setAttribute("x1", String(coords[0]));
+      ln.setAttribute("y1", String(coords[1]));
+      ln.setAttribute("x2", String(coords[2]));
+      ln.setAttribute("y2", String(coords[3]));
+      closeSvg.appendChild(ln);
+    });
+    toastClose.appendChild(closeSvg);
+
+    toastHead.appendChild(toastTitleWrap);
+    toastHead.appendChild(toastClose);
+
+    installToast.appendChild(toastHead);
+    installToast.appendChild(toastBody);
+
+    if (floatingPill && floatingPill.parentNode === document.body) {
+      floatingPill.insertAdjacentElement("afterend", installToast);
+    } else {
+      document.body.appendChild(installToast);
+    }
+
+    var toastHideTimer = 0;
+    var toastPulseTimer = 0;
+    var lastInstallTrigger = null;
+
+    var syncTriggerExpanded = function (expanded) {
+      installButtons.forEach(function (btn) {
+        btn.setAttribute("aria-expanded", String(expanded));
       });
+    };
+
+    var populateToast = function (sourceNotice) {
+      toastBody.textContent = "";
+      var titleText = "Chrome Web Store listing coming soon.";
+      if (sourceNotice && sourceNotice.children.length) {
+        Array.prototype.forEach.call(sourceNotice.children, function (child) {
+          var cloned = child.cloneNode(true);
+          if (cloned.tagName === "P") {
+            var lead = cloned.querySelector("strong");
+            if (lead && lead.textContent.trim()) {
+              titleText = lead.textContent.trim();
+              lead.remove();
+              if (cloned.firstChild && cloned.firstChild.nodeType === 3) {
+                cloned.firstChild.textContent = cloned.firstChild.textContent.replace(/^\s+/, "");
+              }
+            }
+          }
+          toastBody.appendChild(cloned);
+        });
+      } else {
+        var fallback = document.createElement("p");
+        fallback.textContent = "The store link is not live yet.";
+        toastBody.appendChild(fallback);
+      }
+      toastTitle.textContent = titleText;
+    };
+
+    dismissInstallToast = function (restoreFocus) {
+      window.clearTimeout(toastHideTimer);
+      window.clearTimeout(toastPulseTimer);
+      installToast.classList.remove("is-open", "is-retrigger");
+      installToast.setAttribute("aria-hidden", "true");
+      syncTriggerExpanded(false);
+      var finishHide = function () {
+        if (!installToast.classList.contains("is-open")) {
+          installToast.hidden = true;
+        }
+      };
+      if (prefersReduced()) {
+        finishHide();
+      } else {
+        toastHideTimer = window.setTimeout(finishHide, 210);
+      }
+      if (restoreFocus && lastInstallTrigger && !lastInstallTrigger.closest("[inert]") && lastInstallTrigger.offsetParent !== null) {
+        suppressFocusScroll = true;
+        lastInstallTrigger.focus({ preventScroll: true });
+        suppressFocusScroll = false;
+      }
+    };
+
+    var showInstallToast = function (sourceNotice, triggerBtn) {
+      var alreadyOpen = installToast.classList.contains("is-open");
+      window.clearTimeout(toastHideTimer);
+      window.clearTimeout(toastPulseTimer);
+      lastInstallTrigger = triggerBtn;
+      populateToast(sourceNotice);
+      if (pillDrawer && pillDrawer.classList.contains("is-open")) {
+        setPillDrawerOpen(false);
+      }
+      installToast.hidden = false;
+      installToast.setAttribute("aria-hidden", "false");
+      syncTriggerExpanded(true);
+
+      if (prefersReduced()) {
+        installToast.classList.add("is-open");
+        return;
+      }
+      if (alreadyOpen) {
+        installToast.classList.add("is-retrigger");
+        toastPulseTimer = window.setTimeout(function () {
+          installToast.classList.remove("is-retrigger");
+        }, 150);
+      } else {
+        window.requestAnimationFrame(function () {
+          installToast.classList.add("is-open");
+        });
+      }
+    };
+
+    installButtons.forEach(function (button) {
+      var sourceId = button.getAttribute("aria-controls") || "install-status";
+      button.setAttribute("data-notice-source", sourceId);
+      button.setAttribute("aria-controls", "install-toast");
+      button.addEventListener("click", function () {
+        var noticeId = button.getAttribute("data-notice-source") || "install-status";
+        var sourceNotice = document.getElementById(noticeId);
+        showInstallToast(sourceNotice, button);
+      });
+    });
+
+    toastClose.addEventListener("click", function (event) {
+      dismissInstallToast(event.detail === 0);
+    });
+
+    toastBody.addEventListener("click", function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (link) {
+        dismissInstallToast(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && installToast.classList.contains("is-open")) {
+        dismissInstallToast(true);
+      }
     });
   }
 

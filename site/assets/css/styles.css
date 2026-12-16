@@ -2254,6 +2254,133 @@ main > section:nth-child(12) { z-index: 12; }
   }
 }
 
+/* Dismissible bottom-right Chrome Web Store toast */
+.install-toast {
+  position: fixed;
+  right: 16px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  width: min(332px, calc(100vw - 32px));
+  padding: var(--s-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--pill-shadow);
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.98);
+  pointer-events: none;
+  transition:
+    opacity 200ms var(--ease),
+    transform 200ms var(--ease),
+    bottom 220ms var(--ease);
+}
+
+.install-toast.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.install-toast.is-open.is-retrigger {
+  transform: translate3d(0, -4px, 0) scale(1);
+}
+
+.install-toast[hidden] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .install-toast {
+    right: 24px;
+    bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 1279px) {
+  .floating-pill.is-visible ~ .install-toast {
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.install-toast-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: var(--s-1);
+}
+
+.install-toast-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.install-toast-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+
+.install-toast-title {
+  color: var(--text-main);
+  font-size: var(--text-13);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.install-toast-body {
+  min-width: 0;
+}
+
+.install-toast-body p {
+  margin: 0;
+  font-size: var(--text-13);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.install-toast-body .install-notice-links {
+  margin-top: var(--s-2);
+  gap: var(--s-2) var(--s-3);
+}
+
+.toast-close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px -4px -4px 0;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.toast-close:hover {
+  color: var(--text-main);
+  background-color: var(--bg-inset);
+  border-color: var(--border-divider);
+}
+
+.toast-close:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -2262,6 +2389,8 @@ main > section:nth-child(12) { z-index: 12; }
   .floating-pill,
   .pill-link,
   .pill-toggle,
+  .install-toast,
+  .toast-close,
   .role-btn,
   .score-ring-fill,
   .score-tag,
@@ -2285,5 +2414,10 @@ main > section:nth-child(12) { z-index: 12; }
 
   .floating-pill {
     transform: translate3d(-50%, 0, 0);
+  }
+
+  .install-toast.is-open,
+  .install-toast.is-open.is-retrigger {
+    transform: none;
   }
 }
