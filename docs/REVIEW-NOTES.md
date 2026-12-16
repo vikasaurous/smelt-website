@@ -18,4 +18,4 @@
 - Added `docs/PLACEHOLDERS.md` and `docs/TEST-REPORT.md` (headless Chrome responsive/theme/sticky/hero/toast/keyboard checks, link check, page weights, and WCAG contrast verification).
 
 ## Not fixed (needs you)
-See `docs/PLACEHOLDERS.md`. The site is still a pre-launch draft (`https://app.smelt.workers.dev` domain applied; 61 non-domain lines still contain placeholders): the walkthrough video slot is still a placeholder, legal pages need a professional review, and Lighthouse was not run.
+See `docs/PLACEHOLDERS.md`. The site is still a pre-launch draft (`https://app.smelt.workers.dev` and `support.smelt@gmail.com` applied; 49 lines still contain placeholders): the walkthrough video slot is still a placeholder, legal pages need a professional review, and Lighthouse was not run.

@@ -15,19 +15,19 @@ Static and headless Chrome verification run against `site/` before launch.
 | Fonts, assets & console | Pass (0 errors) | Local `Fraunces` & `Inter` loaded, all images `naturalWidth > 0`, `og-image.png` is `1200x630`, 0 JS runtime exceptions |
 | Interactive JS & keyboard nav | Pass | Hero workbench (`Ops Analyst` 68% / `Support Lead` 84% / `Supply Planner` 46% role switch, `0% -> 68%` entrance ring sweep, highlight sweep, `Edited`/`Original` toggle, `Approve line` state, `prefers-reduced-motion` path), bottom-right dismissible Chrome Web Store toast (`#install-toast`, close button / `Escape` / hash-link dismiss, pill clearance at `320`–`1280` px), mobile menu & pill drawer focus + `Escape`, FAQ `<details>` sticky resize sync, backward `#hash` & `focusin` reveal |
 | HTML / ARIA / metadata | Pass | 0 duplicate IDs, 0 missing `aria-labelledby`/`aria-controls` targets, valid JSON-LD, canonical == `og:url` |
-| Placeholders (`launch.mjs check`) | Pending (61 lines) | Expected pre-launch placeholders listed in `docs/PLACEHOLDERS.md` (production domain already set to `https://app.smelt.workers.dev`) |
+| Placeholders (`launch.mjs check`) | Pending (49 lines) | Expected pre-launch placeholders listed in `docs/PLACEHOLDERS.md` (domain `https://app.smelt.workers.dev` and email `support.smelt@gmail.com` set) |
 | Walkthrough video | Not added | Placeholder slot remains in `site/index.html` (`#walkthrough`) |
 | Lighthouse audit | Not run | Lighthouse CLI is not installed in this offline environment; run before launch |
 
 ## Page weights (excluding `og-image.png` and video)
 
-- `404.html`: 173.2 KB (4,995 B HTML + shared assets)
-- `refund/index.html`: 182.1 KB (14,106 B HTML + shared assets)
-- `pricing/index.html`: 182.7 KB (14,651 B HTML + shared assets)
-- `support/index.html`: 183.9 KB (15,948 B HTML + shared assets)
-- `terms/index.html`: 184.7 KB (16,722 B HTML + shared assets)
-- `privacy/index.html`: 187.6 KB (19,699 B HTML + shared assets)
-- `index.html`: 194.4 KB (26,663 B HTML + shared assets)
+- `404.html`: 173.2 KB (4,994 B HTML + shared assets)
+- `refund/index.html`: 182.1 KB (14,101 B HTML + shared assets)
+- `pricing/index.html`: 182.7 KB (14,650 B HTML + shared assets)
+- `support/index.html`: 183.9 KB (15,945 B HTML + shared assets)
+- `terms/index.html`: 184.7 KB (16,719 B HTML + shared assets)
+- `privacy/index.html`: 187.6 KB (19,694 B HTML + shared assets)
+- `index.html`: 194.4 KB (26,662 B HTML + shared assets)
 
 Shared assets total 170,334 B (`styles.css` 46,895 B, `main.js` 35,712 B, `fraunces-600.woff2` 35,164 B, `inter-latin.woff2` 48,368 B, `logo.svg` 4,195 B) plus `favicon-32x32.png` (2,057 B).
 
