@@ -21,7 +21,7 @@ Everything else needs a decision from you. Do not guess these.
 | Account deletion timeframe | `[timeframe pending ...]` | privacy, support | you; must match what you can actually do |
 | Last-updated dates | `Pending launch date` | privacy, terms, refund | set on the day you publish |
 | Walkthrough video and captions | "16:9 launch walkthrough slot" | home | after you record it; hide the section until then |
-| Tested job boards | "Published at launch" | support | after testing the extension |
+| Tested job boards | "Published at launch" / `(list pending confirmation)` | home FAQ (#4), support | after testing the extension |
 
 ## Statements to verify against the extension and server code before launch
 1. Resume lines and job text are not stored or logged (check Worker logs and error handlers).
